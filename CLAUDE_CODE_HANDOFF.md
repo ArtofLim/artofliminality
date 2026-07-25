@@ -7,6 +7,9 @@ requirement — it's the context a new collaborator would need before touching t
 Paste the "Onboarding prompt" near the bottom of this file as your first message to Claude Code
 in this repo. It tells Claude Code to read this document and the source before doing anything.
 
+Read [`ARCHITECTURE.md`](ARCHITECTURE.md) first. It is the operational source of truth for the
+current repository, build, preview, production, and rollback workflow.
+
 ---
 
 ## 1. What this project is
@@ -22,35 +25,19 @@ kept intentionally separate from the owner's personal GitHub account — see §6
 
 ---
 
-## 2. Important: this repo currently holds the *built output only*
+## 2. Important: source and generated output are both committed
 
-When this project was pushed to GitHub, only the compiled `site/` folder's contents were pushed
-(flattened to the repo root) — **not** the Python source that generates it. That was a
-deliberate simplification to get something live on Vercel fast, not a permanent decision.
+The repository contains the complete Python source in `src/`, source assets in `static/`, and
+generated deployment output in `site/`.
 
-**This matters a lot for Claude Code.** If the repo Claude Code is opening only contains the
-compiled HTML files, any edit made by hand-editing `about.html` etc. will:
-- work fine for that one file, but
-- drift out of sync with the Python source (which still exists in the original build environment
-  and is the actual source of truth for shared chrome — header, footer, nav, color tokens, fonts,
-  the dragonfly monogram, structured data, and all boilerplate repeated across all nine pages),
-- be silently overwritten if anyone later reruns `python3 src/build.py` from the original source.
+- `src/` and `static/` are authoritative.
+- Run `python3 src/build.py` after changing either one.
+- Review and commit the regenerated `site/` output with the source change.
+- Never hand-edit files inside `site/`; the next build will overwrite them.
+- Vercel's project Root Directory is `site`, so only generated website files are served.
 
-**Before doing any real work, check which situation you're in:**
-
-- If `src/` (a folder with `build.py`, `content.py`, `theme.py`, `shell.py`, `schema.py`,
-  `legal.py`, `make_art.py`, `make_images.py`) exists in this repo alongside `site/`, you have
-  the full source. Edit the Python, then run `python3 src/build.py` to regenerate `site/`. Do
-  **not** hand-edit files inside `site/` directly — they get overwritten on every rebuild.
-
-- If only the flat HTML/CSS/JS files exist (no `src/` folder), you only have the compiled
-  output. In that case, either:
-  1. Ask the user for the `src/` and `static/` folders (they should exist in whatever workspace
-     originally built this site — the Cowork session, or wherever they were saved locally), and
-     add them to this repo before making structural changes; or
-  2. If it's a genuinely small, page-specific copy fix, it's reasonable to hand-edit the HTML
-     directly — just flag to the user that this creates drift from the Python source if one
-     still exists elsewhere, so they know to reconcile it later.
+Root-level compiled HTML and `assets/` remain temporarily as rollback artifacts from the original
+deployment. They are not authoritative and are not served. Do not update or rely on them.
 
 ---
 
@@ -123,8 +110,9 @@ achieved and should be maintained. If you change colors or type sizes, recheck c
 Fully built: all nine pages, SEO (unique titles/descriptions/canonicals/OG/Twitter cards),
 structured data (LocalBusiness, Person, Service, FAQPage, BreadcrumbList, cross-referenced by
 `@id`), AI-crawler-facing `robots.txt` and `llms.txt`, self-hosted fonts, procedurally generated
-brand imagery, the real bio/photo/credentials for Aleecia Mata, Terms of Service and Privacy
-Policy written for a Colorado wellness practice, and the corrected dragonfly monogram.
+brand imagery, the current bio/photo/credentials for Aleecia Mata, Terms of Service and Privacy
+Policy written for a Colorado wellness practice, and the corrected dragonfly monogram. The bio
+and credential statements still require Aleecia's final factual approval.
 
 **Still marked `[Placeholder]` in the HTML** (search for the literal word "Placeholder" to find
 all of them):
@@ -140,10 +128,8 @@ all of them):
 **Also worth flagging to the user, not yet done:**
 - The email address `hello@artofliminality.com` is used throughout (structured data, `llms.txt`,
   visible contact info) — confirm this is the real address before launch.
-- The site is written assuming it will live at `https://www.artofliminality.com` — canonical
-  tags, sitemap, JSON-LD, and `llms.txt` all reference that domain. **Once the real Vercel/custom
-  domain is confirmed, this needs a global find-and-replace across the whole site** — ask the
-  user for the final domain if it isn't already set.
+- The confirmed production domain is `https://www.artofliminality.com`; canonical tags, sitemap,
+  JSON-LD, and `llms.txt` intentionally reference it. The apex domain redirects to `www`.
 - No testimonials exist anywhere (deliberate — invented testimonials are an FTC problem; the
   Terms already have a testimonials disclaimer ready for when real ones exist).
 
@@ -151,21 +137,24 @@ all of them):
 
 ## 6. Deployment notes
 
-- GitHub: `github.com/ArtofLim/artofliminality`, pushed from a local clone at
-  `~/Desktop/art-of-liminality-deploy` on the owner's Mac, authenticated via a **dedicated SSH
-  deploy key** (`~/.ssh/artofliminality_deploy`) configured under the SSH host alias
-  `github-artoflim` in `~/.ssh/config`. This was set up specifically to keep this project's
-  GitHub identity (`ArtofLim`) fully separate from the owner's personal GitHub account
-  (`MalsburyStreet`) — no collaborator access was granted between the two, by the owner's
-  explicit preference. If Claude Code needs to push from this same machine, it should use the
-  same `git@github-artoflim:ArtofLim/artofliminality.git` remote, not a plain `github.com` URL.
-- Vercel: connected to that GitHub repo, framework preset "Other," no build command needed since
-  this ships as static files with no compilation step, once the repo actually contains the site
-  root at either the repo root or wherever `site/` is set as the output directory.
+- GitHub repository: `github.com/ArtofLim/artofliminality`
+- Production branch: `main`
+- Production domain: `https://www.artofliminality.com`
+- Vercel is connected to the GitHub repository with framework preset "Other."
+- Vercel's project Root Directory is `site`; only that generated directory is publicly served.
+- Feature branches create protected Preview deployments. Merges to `main` create Production
+  deployments.
+- DNS is administered through IONOS. Use the Vercel domain screen as the authority for current
+  DNS target values.
+- The configured Git remote on the project machine is
+  `git@github-artoflim:ArtofLim/artofliminality.git`.
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the required change, verification, and rollback
+workflow.
 
 ---
 
-## 7. How to rebuild (only relevant if `src/` is present)
+## 7. How to rebuild
 
 ```
 python3 src/build.py
@@ -186,8 +175,7 @@ legal text in `src/legal.py`, structured data in `src/schema.py`, and image gene
 ```
 Read CLAUDE_CODE_HANDOFF.md in the repo root before doing anything else. This project was built
 in a different Claude session and handed off to you. Pay particular attention to:
-1. Whether this repo has a src/ folder (Python source) or only the compiled site/ HTML — that
-   changes how you should make any edit.
+1. ARCHITECTURE.md and the rule that src/ and static/ are authoritative while site/ is generated.
 2. The brand system section — this client has rejected off-brand work twice before (a generic
    stock-photo redesign, and two rejected logo redraws), so don't change colors, fonts, or the
    monogram without checking the reference described there first.
@@ -206,20 +194,19 @@ ask me for the real value rather than inventing one — these are business facts
 third-party tool names, a Formspree form ID), not copy you should guess at.
 ```
 
-### Set the final domain
+### Verify domain-dependent content
 
 ```
-The site currently assumes it will be published at https://www.artofliminality.com — that
-string appears in canonical tags, the sitemap, JSON-LD structured data, and llms.txt. Ask me for
-the actual production domain, then find every occurrence of the placeholder domain across the
-project and replace it. If src/ is present, do the replacement in the Python source and rebuild
-rather than editing the generated HTML directly.
+The confirmed production domain is https://www.artofliminality.com, with the apex redirecting
+to www. Confirm canonical tags, sitemap entries, JSON-LD structured data, and llms.txt still use
+that production domain. If a correction is required, edit the Python source and rebuild rather
+than editing generated HTML.
 ```
 
 ### Rebuild and verify after any change
 
 ```
-After making any change, if src/build.py exists, run it to regenerate site/. Then check: does
+After making any source change, run python3 src/build.py to regenerate site/. Then check: does
 every page's JSON-LD still parse as valid JSON? Do all internal links and anchors still resolve?
 Does the sitemap still match what's actually in site/? If you have a way to run an accessibility
 check (axe-core via Playwright, or similar), confirm no new color-contrast violations were

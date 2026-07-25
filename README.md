@@ -8,6 +8,9 @@ means it will run on essentially any host, load quickly, and cost very little.
 The finished website is the `site/` folder. That folder is the whole product — upload its contents
 and the site is live.
 
+For the verified source-of-truth, build, preview, deployment, and rollback workflow, read
+[`ARCHITECTURE.md`](ARCHITECTURE.md) before making changes.
+
 ---
 
 ## What is in the box
@@ -18,9 +21,9 @@ assistants look for — `sitemap.xml`, `robots.txt`, `llms.txt`, and `site.webma
 `assets/` folder holding the stylesheet, the JavaScript, the self-hosted webfonts, the favicon and
 touch icon, and the social share image.
 
-The `src/` folder contains the Python that generated the site, and `static/` holds the binary assets
-that get copied into the build. You do not need either one to run the website. Keep them if you want
-to regenerate pages later from a single source of truth; see "Rebuilding" at the end.
+The `src/` folder contains the authoritative Python source, and `static/` holds the source assets
+copied into the build. The generated `site/` folder is committed so Vercel can deploy it, but it must
+not be edited directly. See "Rebuilding" below and [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ---
 
@@ -52,9 +55,10 @@ Change these to your actual availability. They also appear in the structured dat
 of `contact.html` and `index.html` as `openingHoursSpecification`, which is what feeds Google's
 business listing — update both so they agree.
 
-**The biography on the About page is placeholder copy.** It is written in your voice and is factually
-safe, but it is not your story. Replace it with your own words when you are ready. The credential
-(RYT-200, Yoga Alliance) is stated as fact throughout the site and in the structured data.
+**The biography and credentials require final owner approval.** Current About-page copy and
+structured data describe Aleecia's background and credentials, but Aleecia should confirm every
+statement before the copy is treated as final. Make corrections in `src/content.py` and
+`src/schema.py`, then rebuild rather than editing `site/about.html` directly.
 
 **The photography is mine, not yours.** Seven images ship in `assets/images/`, each one made to match
 one of the five BRAND INSPIRATION frames on your board — the misty ridgelines for Transition, the
@@ -74,17 +78,15 @@ Terms already contain a results-and-testimonials disclaimer ready for that day.
 
 ## Publishing it
 
-Any static host will do. The simplest options are Netlify or Cloudflare Pages — drag the `site/`
-folder onto their upload page and it is live in under a minute, with HTTPS handled for you. GitHub
-Pages works the same way if you already use GitHub. Traditional web hosting works too: upload the
-contents of `site/` (not the folder itself) into `public_html` or `www` via FTP.
+Production is hosted on Vercel from the `main` branch of `ArtofLim/artofliminality`. Vercel's
+project Root Directory is `site`, so repository source and internal documentation are not publicly
+served. Feature branches receive protected Preview deployments; merging an approved branch into
+`main` creates a Production deployment.
 
-Two things to set once the domain is pointed:
-
-The site is written assuming it lives at `https://www.artofliminality.com`. That address appears in
-the canonical tags, the sitemap, the structured data, and `llms.txt`. If you publish at a different
-address, find-and-replace it across the `site/` folder before uploading, or the SEO signals will
-point at the wrong place.
+The canonical production address is `https://www.artofliminality.com`, and the apex domain redirects
+to it. DNS is administered through IONOS, while Vercel's domain screen is authoritative for the
+required target values. Follow [`ARCHITECTURE.md`](ARCHITECTURE.md) rather than uploading files
+manually or changing deployment settings during a normal content release.
 
 After it is live, submit `https://www.artofliminality.com/sitemap.xml` to Google Search Console and
 Bing Webmaster Tools. That is the single highest-value thing you can do for search visibility in the
@@ -190,7 +192,7 @@ resolves, and that no color outside the brand palette snuck into the stylesheet.
 
 ---
 
-## Rebuilding (optional)
+## Rebuilding
 
 If you want to change something that appears on many pages at once — the phone number, the footer,
 the navigation — it is easier to edit the source and regenerate than to edit nine files. With Python 3
@@ -199,6 +201,7 @@ The business facts live in one dictionary at the top of `src/shell.py`, page cop
 `src/content.py`, the legal text in `src/legal.py`, structured data in `src/schema.py`, and every
 color and font token in `src/theme.py`.
 
-If you would rather just edit HTML directly, that works too — the generated files are ordinary,
-readable HTML. Just be aware that running the build script afterward would overwrite your edits, so
-pick one approach and stay with it.
+Never edit generated files in `site/` directly. Make changes in `src/` or `static/`, rebuild, review
+the resulting `site/` diff, and commit the source and generated output together. The complete
+branch, preview, verification, production, and rollback process is documented in
+[`ARCHITECTURE.md`](ARCHITECTURE.md).
