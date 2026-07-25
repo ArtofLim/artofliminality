@@ -1,0 +1,13 @@
+{
+  "name": "Art of Liminality",
+  "short_name": "Liminality",
+  "description": "Trauma-informed yoga, somatic wellness, and integrative coaching in Colorado Springs, Colorado.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F4",
+  "theme_color": "#2F455C",
+  "icons": [
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
