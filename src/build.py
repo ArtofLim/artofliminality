@@ -6,7 +6,7 @@ import os, sys, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from theme import CSS
-from shell import BIZ, NAV, MONOGRAM, DRAGONFLY, head, header, footer
+from shell import BIZ, NAV, DRAGONFLY, head, header, footer
 import schema as S
 import content as C
 import legal as L
@@ -212,14 +212,6 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <path d="M33.4 38.6c5.2-2.2 13-2.4 17.8.4 2.3 1.3 2.6 3.3.2 4.1-4.5 1.5-13.6-1.9-18-3.4Z"/>
 </g></svg>"""
 
-MONOGRAM_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 156" width="120" height="156">'
-    '<rect width="120" height="156" fill="none"/>'
-    + MONOGRAM.replace('<svg viewBox="0 0 120 156" role="img" aria-label="Art of Liminality monogram: letter A, dragonfly, letter L" focusable="false">', "")
-      .replace("</svg>", "").replace('fill="currentColor"', 'fill="#2F455C"').replace('stroke="currentColor"', 'stroke="#2F455C"')
-    + "</svg>"
-)
-
 WEBMANIFEST = """{
   "name": "Art of Liminality",
   "short_name": "Liminality",
@@ -296,8 +288,8 @@ which healing naturally occurs.
 
 ## Services
 
-1. **Trauma-Informed Yoga** — invitational language, predictable structure, genuine choice, no hands-on
-   adjustment without explicit request and consent. Available on a mat, in a chair, standing, or in stillness.
+1. **Trauma-Informed Yoga** — invitational language, predictable structure, genuine choice, and
+   verbal and visual guidance without physical touch. Available on a mat, in a chair, standing, or in stillness.
    Typical session 60–75 minutes.
 2. **Somatic Wellness** — breath, orienting, gentle movement, and interoceptive awareness to build
    nervous-system capacity and regulation in plain, non-clinical language. Typical session 60 minutes.
@@ -400,7 +392,6 @@ def build():
         "assets/styles.css": CSS,
         "assets/main.js": MAIN_JS,
         "assets/favicon.svg": FAVICON,
-        "assets/monogram.svg": MONOGRAM_SVG,
         "site.webmanifest": WEBMANIFEST,
         "robots.txt": ROBOTS,
         "sitemap.xml": sitemap(),

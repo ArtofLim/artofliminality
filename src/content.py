@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Page bodies — brand-voice copy for Art of Liminality."""
 
-from shell import BIZ, DRAGONFLY, MONOGRAM, ICONS, ornament, breadcrumb
+from shell import BIZ, DRAGONFLY, ICONS, ornament, breadcrumb
 
 # ---------------------------------------------------------------- FAQ source
 # Single source of truth: rendered on faq.html, emitted as FAQPage JSON-LD,
@@ -12,7 +12,7 @@ FAQ = [
         "Trauma-informed yoga is a way of teaching movement that assumes the nervous system, "
         "not just the muscles, is in the room. Practically, it means invitational language rather "
         "than commands, predictable structure so nothing arrives as a surprise, real choice at "
-        "every step, no physical hands-on adjustments unless you request and consent to them, and "
+        "every step, verbal and visual guidance without physical touch, and "
         "an emphasis on noticing what you feel rather than achieving a shape. The goal is not a "
         "harder pose. The goal is an experience of safety in your own body.",
     ),
@@ -52,9 +52,8 @@ FAQ = [
         "briefly. You are never required to share more than you want to share.",
     ),
     (
-        "Will you touch or adjust me?",
-        "Not unless you explicitly ask for it and consent to it, and even then only in ways agreed "
-        "in advance. Consent is ongoing and can be withdrawn at any moment, without explanation.",
+        "Is physical touch part of a session?",
+        "No. Sessions are guided verbally and visually; physical touch is not part of the service.",
     ),
     (
         "Can I keep my eyes open?",
@@ -71,7 +70,7 @@ FAQ = [
         "How long is a session, and how often should I come?",
         "Private sessions typically run 60 to 75 minutes; coaching conversations typically run 50 "
         "to 60 minutes. Many clients begin weekly or every other week for the first several weeks, "
-        "then adjust. Rhythm is decided together rather than prescribed.",
+        "then revisit the rhythm. Frequency is decided together rather than prescribed.",
     ),
     (
         "What do I need to bring or wear?",
@@ -123,8 +122,7 @@ def home():
 <div class="hero-art"><img src="assets/images/hero.jpg" alt="" width="2000" height="1250" fetchpriority="high" decoding="async"></div>
 <div class="shell hero-inner">
 <h1 class="wordmark">
-<span class="top">Art of</span>
-<span class="script">Liminality</span>
+<img src="assets/images/brand-wordmark.png" alt="Art of Liminality — Honoring the Space Between — Trauma Informed Yoga" width="499" height="280">
 </h1>
 <hr class="rule--gold">
 <p class="tagline">{BIZ['tagline']}</p>
@@ -139,7 +137,7 @@ def home():
 
 <section class="section section--navy section--essence">
 <div class="shell-narrow center">
-<div class="mark-lg" aria-hidden="true">{MONOGRAM}</div>
+<div class="mark-lg"><img src="assets/images/essence-monogram.png" alt="Art of Liminality monogram" width="393" height="496"></div>
 <p class="eyebrow">Brand Essence</p>
 <p class="essence">A trauma-informed yoga practice that honors the in-between&mdash;where transition
 becomes an invitation to heal, and healing becomes the practice of becoming. We hold space for
@@ -152,12 +150,14 @@ movement, stillness, and self-discovery with compassion, presence, and intention
 <section class="section">
 <div class="shell-narrow center philosophy reveal">
 <p class="eyebrow">The Philosophy</p>
-<p>My philosophy isn't actually about healing.</p>
-<p><strong style="font-weight:500">Healing is the result.</strong></p>
-<p>My work is about creating the conditions where healing naturally occurs.</p>
-<span class="accent">That distinction is profound.</span>
-<p class="muted">People don't become whole because we heal them.<br>
-They become whole because they discover what has always been within them.</p>
+<p>We believe each person carries an innate capacity for healing. Sometimes life, trauma, or
+transition can leave us feeling disconnected from ourselves. Through mindful movement,
+compassionate presence, and nervous system awareness, we create space to reconnect with what has
+always been within you.</p>
+<p>Healing doesn't come from someone else&mdash;it begins within you. Our role isn't to fix or
+change you, but to walk alongside you as you rediscover the wisdom, resilience, and wholeness that
+have always been yours. In honoring the space between where you've been and who you're becoming,
+we believe transformation unfolds one breath, one moment, and one compassionate step at a time.</p>
 </div>
 {ornament()}
 <div class="shell">
@@ -176,7 +176,7 @@ They become whole because they discover what has always been within them.</p>
 entrances to the same room. We begin wherever your body and your life are asking to begin.</p>
 </div>
 <div class="grid grid-3">
-{_svc_card('trauma','Trauma-Informed Yoga','Movement held with choice, predictability, and invitational language &mdash; so the nervous system has room to settle rather than brace. No adjustments without consent. No pose you did not choose.','trauma-informed-yoga')}
+{_svc_card('trauma','Trauma-Informed Yoga','Movement held with choice, predictability, and invitational language &mdash; so the nervous system has room to settle rather than brace. Guidance is verbal and visual. No pose you did not choose.','trauma-informed-yoga')}
 {_svc_card('somatic','Somatic Wellness','Breath, subtle movement, and interoceptive awareness that build genuine capacity for regulation &mdash; learning the language of your own body rather than overriding it.','somatic-wellness')}
 {_svc_card('grounded','Integrative Coaching','Conversation that holds both the felt sense and the practical: values, direction, and the next honest step through a season of transition.','integrative-coaching')}
 </div>
@@ -201,7 +201,7 @@ pacing, the permission, and who holds authority over your body.</p>
 <ul class="ticks">
 <li><strong>Choice at every step.</strong> Invitations, not instructions. Opting out is a complete and respected answer.</li>
 <li><strong>Predictability.</strong> You know what is coming, how long we will stay, and what comes next.</li>
-<li><strong>Consent-based touch.</strong> No hands-on adjustment unless you ask for it &mdash; and you may change your mind at any moment.</li>
+<li><strong>Verbal and visual guidance.</strong> Physical touch is not part of the service.</li>
 <li><strong>Interoception over performance.</strong> We are curious about what you notice, not about how the shape looks.</li>
 <li><strong>Titration and pacing.</strong> Small doses, room to return. We work at the edge of capacity, never past it.</li>
 <li><strong>Clear scope.</strong> This is not therapy, and I will always say so &mdash; and gladly work alongside your care team.</li>
@@ -392,8 +392,8 @@ and online.</p>
 <h2 class="h2">Trauma-Informed Yoga</h2>
 <p class="lede muted" style="margin-top:1.25rem">A movement practice designed around your nervous
 system rather than around a sequence.</p>
-<p>Sessions use invitational language, predictable structure, and genuine choice throughout. There
-are no hands-on adjustments unless you request them. There is no expectation that you close your
+<p>Sessions use invitational language, predictable structure, and genuine choice throughout.
+Guidance is verbal and visual; physical touch is not part of the service. There is no expectation that you close your
 eyes, lie down, or hold anything longer than feels right. We are not chasing a shape &mdash; we are
 building the experience of being at home in your body.</p>
 <p>Work can happen on a mat, in a chair, standing, or entirely in stillness. Props are provided and
@@ -806,7 +806,7 @@ emergencies. If you are in crisis, please call or text 988 (Suicide &amp; Crisis
 <li><h3 class="h4">Hours</h3>
 <p class="small muted" style="margin:0">Monday&ndash;Friday, 9:00 a.m. &ndash; 6:00 p.m.<br>
 Saturday, 9:00 a.m. &ndash; 1:00 p.m.<br>Sunday, closed.
-<em>[Placeholder &mdash; adjust to your actual availability.]</em></p></li>
+<em>[Placeholder &mdash; replace with your actual availability.]</em></p></li>
 <li><h3 class="h4">Online Sessions</h3>
 <p class="small muted" style="margin:0">Available for clients in Colorado and beyond.</p></li>
 </ul>

@@ -143,7 +143,6 @@ def head(page):
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/pinyon-script-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 {schema_blocks}
 </head>
@@ -164,8 +163,8 @@ def header(slug):
 <div class="shell">
 <nav class="nav" aria-label="Primary">
 <a class="brand-lockup" href="index.html" aria-label="Art of Liminality — home">
-{MONOGRAM}
-<span><span class="l1">Art of</span><span class="l2">Liminality</span></span>
+<img src="assets/images/header-monogram.png" alt="" width="100" height="100">
+<span class="brand-name">Art of Liminality</span>
 </a>
 <ul class="nav-links">
 {links()}
@@ -195,8 +194,8 @@ def footer(year=2026):
 <div class="footer-grid">
 <div>
 <div class="footer-mark">
-{MONOGRAM}
-<span><span class="l1">Art of</span><span class="l2">Liminality</span></span>
+<img src="assets/images/essence-monogram.png" alt="" width="393" height="496">
+<span class="brand-name">Art of Liminality</span>
 </div>
 <p class="small" style="color:rgba(247,246,244,.72);max-width:38ch">{BIZ['tagline']} &mdash; {BIZ['mission']}.
 Trauma-informed yoga, somatic wellness, and integrative coaching in Colorado Springs, Colorado.</p>

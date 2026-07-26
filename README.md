@@ -45,7 +45,7 @@ real details.
 **Rates are not stated anywhere.** The Services page has bracketed placeholders under each of the
 three services and under the workshops section. You can either enter your prices or leave them as
 inquire-for-rates — both are normal for this kind of practice. Session lengths are already written in
-(60–75 minutes for yoga, 60 for somatic, 50–60 for coaching); adjust if those are not right.
+(60–75 minutes for yoga, 60 for somatic, 50–60 for coaching); revise if those are not right.
 
 **Your hours are a reasonable guess.** The Contact page lists Monday–Friday 9–6 and Saturday 9–1.
 Change these to your actual availability. They also appear in the structured data block near the top
@@ -130,10 +130,9 @@ Springs, this is the file that lets it answer accurately instead of guessing.
 The fonts and colors come straight from your brand board. Cormorant Garamond and Montserrat are
 self-hosted in the `assets/fonts/` folder rather than loaded from Google — this is faster and means
 no visitor data goes to Google before they have consented to anything, which is also why the Privacy
-Policy can say what it says. Pinyon Script stands in for Bickham Script Pro on the wordmark; Bickham
-is a licensed Adobe font that cannot be served on a website without a web license, and Pinyon is a
-free copperplate that sits very close to it. If you buy the Bickham web license, the CSS already
-lists it first and will use it automatically the moment the font file is present.
+Policy can say what it says. The approved wordmark artwork renders Bickham Script Pro exactly.
+The font itself is not distributed with this repository and must not be self-hosted without an
+appropriate web license.
 
 The colors are the brand navy `#2F455C`, the brand gold `#C8A66A`, the warm gray `#A8ADB3`, the deep
 ink `#1A2433`, and the cream `#F7F6F4`. Your gold appears at its exact value everywhere it appears —

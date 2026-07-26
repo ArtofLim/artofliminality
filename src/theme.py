@@ -6,8 +6,9 @@ Colors, type, and components derived directly from the brand board.
 CSS = r"""
 /* ==========================================================================
    SELF-HOSTED WEBFONTS
-   Montserrat (body + headings) and Pinyon Script (the "Liminality" wordmark,
-   standing in for licensed Bickham Script Pro) are served from this site.
+   Montserrat (body + headings) is served from this site.
+   The Bickham Script Pro wordmark is used only through approved rendered
+   brand artwork supplied by the client.
    No third-party font request, no external tracking, faster first paint.
    Cormorant Garamond is used only for the A / L monogram letterforms.
    ========================================================================== */
@@ -19,7 +20,6 @@ CSS = r"""
 @font-face{font-family:'Montserrat';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/montserrat-400-italic.woff2') format('woff2')}
 @font-face{font-family:'Montserrat';font-style:italic;font-weight:500;font-display:swap;src:url('fonts/montserrat-500-italic.woff2') format('woff2')}
 @font-face{font-family:'Montserrat';font-style:italic;font-weight:600;font-display:swap;src:url('fonts/montserrat-600-italic.woff2') format('woff2')}
-@font-face{font-family:'Pinyon Script';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/pinyon-script-400.woff2') format('woff2')}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/cormorant-garamond-500.woff2') format('woff2')}
 
 /* ==========================================================================
@@ -67,7 +67,6 @@ CSS = r"""
 
   /* ---- Type ---- */
   --font-body:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  --font-script:'Bickham Script Pro','Pinyon Script','Apple Chancery',cursive;
   --font-mark:'Cormorant Garamond','Trajan Pro',Georgia,'Times New Roman',serif;
 
   /* Brand board specifies Montserrat tracking 200-300 for headings/taglines */
@@ -126,7 +125,6 @@ h1,h2,h3,h4,h5{margin:0 0 .6em;font-weight:400;line-height:1.22;color:var(--navy
   letter-spacing:.14em;text-transform:uppercase;font-weight:500;
 }
 .h4{font-size:.9375rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-.script{font-family:var(--font-script);text-transform:none;letter-spacing:normal;line-height:1}
 .lede{
   font-size:clamp(1.06rem,1rem + .45vw,1.3rem);
   font-weight:300;line-height:1.8;color:var(--navy-90);
@@ -193,14 +191,10 @@ p:last-child{margin-bottom:0}
   border-bottom:1px solid var(--rule);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
-.brand-lockup{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--navy)}
+.brand-lockup{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--navy)}
 .brand-lockup:hover{color:var(--navy)}
-.brand-lockup svg{width:34px;height:44px;flex:none}
-.brand-lockup .l1{
-  display:block;font-size:.63rem;letter-spacing:var(--track-wider);text-transform:uppercase;
-  color:var(--navy-70);line-height:1.4;
-}
-.brand-lockup .l2{display:block;font-family:var(--font-script);font-size:1.5rem;line-height:.95;color:var(--navy)}
+.brand-lockup img{width:44px;height:44px;object-fit:cover;flex:none}
+.brand-name{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);line-height:1.3}
 .nav-links{display:none;align-items:center;gap:clamp(1.1rem,2.2vw,2rem);list-style:none;margin:0;padding:0}
 .nav-links a{
   font-size:.7rem;letter-spacing:var(--track-wide);text-transform:uppercase;font-weight:500;
@@ -224,7 +218,7 @@ p:last-child{margin-bottom:0}
 .nav-drawer.is-open{display:block}
 /* Desktop breakpoint: inline links appear, hamburger and drawer are removed.
    Declared AFTER the base rules above so it wins on source order. */
-@media (min-width:1000px){
+@media (min-width:1200px){
   .nav-links{display:flex}
   .nav-toggle{display:none}
   .nav-drawer,.nav-drawer.is-open{display:none!important}
@@ -269,14 +263,11 @@ p:last-child{margin-bottom:0}
     rgba(247,246,244,.12) 100%);
 }
 .hero-inner{padding-block:clamp(5.5rem,14vw,10.5rem);text-align:center;position:relative}
-.wordmark{margin:0 0 1.6rem}
-.wordmark .top{
-  display:block;font-size:clamp(.95rem,.8rem + .7vw,1.45rem);letter-spacing:var(--track-wider);
-  text-transform:uppercase;font-weight:300;color:var(--navy);
+.wordmark{
+  width:min(100%,499px);aspect-ratio:499/155;overflow:hidden;
+  margin:0 auto 1.6rem;
 }
-.wordmark .script{
-  display:block;font-size:clamp(3.4rem,2rem + 9vw,7.5rem);color:var(--navy);margin-top:-.06em;
-}
+.wordmark img{width:100%;height:auto;margin-inline:auto}
 .tagline{
   font-size:clamp(.72rem,.68rem + .25vw,.86rem);letter-spacing:var(--track-wider);
   text-transform:uppercase;color:var(--navy-70);margin:0;
@@ -287,17 +278,14 @@ p:last-child{margin-bottom:0}
   color:var(--navy-70);font-weight:500;
 }
 .mantra{
-  font-family:var(--font-script);color:var(--navy);
-  font-size:clamp(1.6rem,1.1rem + 2.2vw,2.9rem);line-height:1.35;
+  font-family:var(--font-body);font-style:italic;font-weight:300;color:var(--navy);
+  font-size:clamp(1.15rem,1rem + 1vw,1.55rem);line-height:1.6;
 }
 /* The board's stacked A / dragonfly / L, shown at display scale and given the
    deboss the brand board calls for: a dark bevel below, a faint cream catch
    above, on the navy ground of the business-card back. */
 .mark-lg{display:flex;justify-content:center;margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
-.mark-lg svg{
-  width:clamp(96px,11vw,138px);height:auto;color:var(--gold);
-  filter:drop-shadow(0 1.5px 0 rgba(26,36,51,.9)) drop-shadow(0 -1px 0 rgba(247,246,244,.12));
-}
+.mark-lg img{width:clamp(96px,11vw,138px);height:auto}
 /* Brand essence, set as the board sets it: navy ground, generous measure,
    light weight, the gold script mantra beneath a foil rule. */
 .essence{
@@ -381,7 +369,6 @@ p:last-child{margin-bottom:0}
 
 /* Philosophy emphasis block */
 .philosophy p{font-weight:300;font-size:clamp(1.08rem,1rem + .55vw,1.38rem);line-height:1.75;margin-bottom:1rem}
-.philosophy .accent{color:var(--navy);font-family:var(--font-script);font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem);line-height:1.2;display:block;margin:1.5rem 0}
 
 /* Image placeholder — replace with real photography */
 /* ---------- Photography ----------
@@ -481,9 +468,8 @@ p:last-child{margin-bottom:0}
 .footer-grid{display:grid;gap:2.75rem}
 @media (min-width:820px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:3.5rem}}
 .footer-mark{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.4rem}
-.footer-mark svg{width:42px;height:54px;flex:none;color:var(--cream)}
-.footer-mark .l1{display:block;font-size:.62rem;letter-spacing:var(--track-wider);text-transform:uppercase;color:rgba(247,246,244,.7)}
-.footer-mark .l2{display:block;font-family:var(--font-script);font-size:1.85rem;line-height:1;color:var(--cream)}
+.footer-mark img{width:62px;height:78px;object-fit:cover;flex:none}
+.footer-mark .brand-name{color:var(--cream)}
 .footer-h{font-size:.66rem;letter-spacing:var(--track-wider);text-transform:uppercase;color:var(--gold);margin:0 0 1.2rem}
 .footer-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;font-size:.88rem}
 .footer-bottom{

@@ -23,7 +23,7 @@ BUSINESS = {
         "regulation, embodied self-awareness, and growth through life transitions."
     ),
     "url": O + "/",
-    "logo": O + "/assets/monogram.svg",
+    "logo": O + "/assets/images/essence-monogram.png",
     "image": O + "/assets/og-image.png",
     "telephone": BIZ["phone_e164"],
     "faxNumber": "+18776530852",

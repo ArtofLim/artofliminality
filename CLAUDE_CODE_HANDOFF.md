@@ -91,19 +91,11 @@ system as close to non-negotiable:
 **Fonts** — self-hosted, no Google Fonts, no third-party font requests:
 - Montserrat (headings/tracked caps/body)
 - Cormorant Garamond
-- Pinyon Script standing in for Bickham Script Pro on the wordmark (Bickham is licensed; if the
-  client buys a web license, the CSS already prefers it first and falls back to Pinyon)
+- Approved rendered wordmark artwork using Bickham Script Pro. The licensed font itself is not
+  distributed or self-hosted by this repository.
 
-**Logo / monogram** — a stacked "A / dragonfly / L" mark (matches the client's actual embossed
-business-card back). This went through two rejected iterations before landing:
-1. First version was an abstract two-lobe shape — rejected as "not dragonfly enough."
-2. Second version used crossing vein-lined ellipse wings — rejected as looking like a "Día de
-   los Muertos" ornamental bug, too busy.
-3. **Current version** (in `src/shell.py`, the `MONOGRAM` constant): a clean bowtie of four
-   simple pointed-petal wings (no internal vein lines), a small head bead, a plain straight tail,
-   no segment ticks. This is the one that matched the real card. **If asked to touch the logo
-   again, look at the actual business card reference before changing anything** — the client is
-   visually particular about this and has rejected two prior attempts.
+**Logo / monogram** — the approved client-supplied rendered "A / dragonfly / L" artwork from the
+brand materials. Use the committed image assets; do not redraw or approximate the mark.
 
 **Imagery** — no stock photography (network in the original build sandbox couldn't reach image
 CDNs anyway, but the deliberate choice was made independent of that constraint: generic wellness
