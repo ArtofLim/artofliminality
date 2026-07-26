@@ -126,7 +126,6 @@ def home():
 </h1>
 <hr class="rule--gold">
 <p class="tagline">{BIZ['tagline']}</p>
-<p class="tagline">Trauma Informed Yoga</p>
 <p class="tagline services-line" style="margin-top:1.6rem">{BIZ['services_line']}</p>
 <div class="btn-row btn-row--center" style="margin-top:2.75rem">
 <a class="btn" href="contact.html#inquire">Begin a Conversation</a>
