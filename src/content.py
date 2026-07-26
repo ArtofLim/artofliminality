@@ -190,17 +190,19 @@ entrances to the same room. We begin wherever your body and your life are asking
 <div class="reveal">
 <p class="eyebrow">What It Means</p>
 <h2 class="h2">Trauma-Informed Is Not a Style of Yoga</h2>
-<p class="muted" style="margin-top:1.25rem">It is a set of commitments about how a space is held.
-The postures may look familiar. What changes is everything around them &mdash; the language, the
-pacing, the permission, and who holds authority over your body.</p>
-<p class="quote" style="margin-top:1.75rem">Safety is not something I can give you.
-<em>It is something your nervous system decides.</em> My work is to make that decision possible.</p>
+<p class="muted" style="margin-top:1.25rem">It is a mutual agreement about how a space is held.
+The postures may look familiar. The space around the postures is unique &mdash; the language, the
+pacing, the permission, and the focus of creating safety through agency.</p>
+<p class="muted" style="margin-top:1.25rem">Some of our lived experiences have taken away our
+ability to choose. Those adverse experiences not only affect our mind but can also be stored in
+the body. Our work together is to increase awareness of the body in a safe way, reconnect with our
+body and our surroundings, and use yoga to encourage self trust. <em>It is something your nervous
+system decides.</em> My work is to make that decision possible.</p>
 </div>
 <div class="reveal">
 <ul class="ticks">
-<li><strong>Choice at every step.</strong> Invitations, not instructions. Opting out is a complete and respected answer.</li>
-<li><strong>Predictability.</strong> You know what is coming, how long we will stay, and what comes next.</li>
-<li><strong>Verbal and visual guidance.</strong> Physical touch is not part of the service.</li>
+<li><strong>Choice at every step.</strong> Invitations, not instructions. Space to explore and find what is right for you. You can take any posture, sit out, or just visualize. All choices are welcome and respected. Each practice is individually designed and can be modified in real time.</li>
+<li><strong>Predictability.</strong> We collaborate to create each session. You know what is coming, how long we will stay, and what comes next.</li>
 <li><strong>Interoception over performance.</strong> We are curious about what you notice, not about how the shape looks.</li>
 <li><strong>Titration and pacing.</strong> Small doses, room to return. We work at the edge of capacity, never past it.</li>
 <li><strong>Clear scope.</strong> This is not therapy, and I will always say so &mdash; and gladly work alongside your care team.</li>
@@ -236,12 +238,20 @@ rest of your life. That is where becoming shows up.</p></div>
 <div class="shell-narrow center reveal">
 <p class="eyebrow">Who This Is For</p>
 <h2 class="h2">If You Are in the In-Between</h2>
-<p class="lede muted" style="margin-top:1.5rem">After a loss. After a diagnosis. After the marriage,
-the career, the identity, the certainty. In the long middle of caregiving or recovery. When you are
-no longer who you were and not yet who you are becoming &mdash; and everyone around you is asking
-when you will be back to normal.</p>
+<p class="lede muted" style="margin-top:1.5rem">You may be healing from complex trauma, sexual
+assault, medical trauma, or the invisible weight of chronic stress. You may be a veteran,
+active-duty service member, healthcare professional, first responder, caregiver, or someone
+navigating a season of profound personal change.</p>
+<p class="lede muted">Or perhaps you simply know that something no longer feels aligned&mdash;that
+you've spent so much energy surviving, adapting, or caring for others that you've become
+disconnected from yourself.</p>
+<p class="lede muted">Whatever your story, you are welcome here.</p>
+<p class="lede muted">Together, we'll create a space to slow down, reconnect with your body and
+your inner wisdom, and move gently toward the person you are becoming.</p>
+<p class="lede muted">While many of those we serve are healthcare professionals, first responders,
+veterans, active-duty military members, and survivors of complex trauma, our work is open to
+anyone seeking a trauma-informed, somatic approach to healing, growth, and self-discovery.</p>
 {ornament()}
-<p class="lede">There is nothing wrong with you. You are in a threshold. It deserves company.</p>
 </div>
 </section>
 
