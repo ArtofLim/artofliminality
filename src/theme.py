@@ -264,7 +264,7 @@ p:last-child{margin-bottom:0}
 }
 .hero-inner{padding-block:clamp(5.5rem,14vw,10.5rem);text-align:center;position:relative}
 .wordmark{
-  width:min(100%,499px);aspect-ratio:499/155;overflow:hidden;
+  width:min(100%,499px);aspect-ratio:499/175;overflow:hidden;
   margin:0 auto 1.6rem;
 }
 .wordmark img{width:100%;height:auto;margin-inline:auto}

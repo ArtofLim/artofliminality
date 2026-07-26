@@ -122,7 +122,7 @@ def home():
 <div class="hero-art"><img src="assets/images/hero.jpg" alt="" width="2000" height="1250" fetchpriority="high" decoding="async"></div>
 <div class="shell hero-inner">
 <h1 class="wordmark">
-<img src="assets/images/brand-wordmark.png" alt="Art of Liminality — Honoring the Space Between — Trauma Informed Yoga" width="499" height="280">
+<img src="assets/images/brand-wordmark-transparent.png" alt="Art of Liminality — Honoring the Space Between — Trauma Informed Yoga" width="499" height="280">
 </h1>
 <hr class="rule--gold">
 <p class="tagline">{BIZ['tagline']}</p>
