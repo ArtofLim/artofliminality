@@ -37,10 +37,10 @@ and replace it with yours. Until you do, the form falls back gracefully: it open
 client with their message pre-filled, so no inquiry is lost in the meantime. The form also includes a
 hidden honeypot field that catches most automated spam without a CAPTCHA.
 
-**The email address is a placeholder.** `hello@artofliminality.com` appears throughout the site, in
-the structured data, and in `llms.txt`. If your real address differs, do a find-and-replace across
-the whole `site/` folder. The phone number (719.751.6684), fax, and street address are already your
-real details.
+**The public email address is configured.** `info@artofliminality.com` is generated throughout the
+site, including structured data and `llms.txt`. Update `BIZ["email"]` in `src/shell.py` and rebuild
+the site if the address changes. The phone number (719.751.6684), fax, and street address are also
+configured with the business details.
 
 **Rates are not stated anywhere.** The Services page has bracketed placeholders under each of the
 three services and under the workshops section. You can either enter your prices or leave them as

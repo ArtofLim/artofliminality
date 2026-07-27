@@ -129,9 +129,10 @@ all of them):
   real form ID from formspree.io or usebasin.com. Until replaced, the form falls back gracefully
   to opening the visitor's email client.
 
-**Also worth flagging to the user, not yet done:**
-- The email address `hello@artofliminality.com` is used throughout (structured data, `llms.txt`,
-  visible contact info) — confirm this is the real address before launch.
+**Also worth flagging to the user:**
+- The confirmed public email address is `info@artofliminality.com`. It is defined in
+  `src/shell.py` and generated throughout the structured data, `llms.txt`, and visible contact
+  information.
 - The site is written assuming it will live at `https://www.artofliminality.com` — canonical
   tags, sitemap, JSON-LD, and `llms.txt` all reference that domain. **Once the real Vercel/custom
   domain is confirmed, this needs a global find-and-replace across the whole site** — ask the

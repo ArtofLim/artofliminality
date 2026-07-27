@@ -12,7 +12,7 @@ BIZ = {
     "phone_display": "719.751.6684",
     "phone_e164": "+17197516684",
     "fax_display": "877.653.0852",
-    "email": "hello@artofliminality.com",
+    "email": "info@artofliminality.com",
     "street": "525 N. Cascade Avenue",
     "city": "Colorado Springs",
     "region": "CO",
